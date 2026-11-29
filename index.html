@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<link rel="stylesheet" href="style.css">
+<title>Birthday Wish Generator</title>
+<style>
+body {
+  background: linear-gradient(pink, purple);
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+.card {
+  background: white;
+  max-width: 400px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 20px;
+}
+input, select, button {
+  display: block;
+  width: 90%;
+  padding: 12px;
+  margin: 12px auto;
+  border-radius: 8px;
+  border: 1px solid pink;
+}
+button {
+  background: #d63384;
+  color: white;
+  cursor: pointer;
+}
+h1 { color: #d63384; }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎂 Birthday Wish Generator 🎉</h1>
+<p>Enter Your Name</p>
+<input id="name" placeholder="Your name">
+
+<p>Select Relationship</p>
+<select id="relation">
+<option>Friend</option>
+<option>Best Friend</option>
+<option>Sister</option>
+<option>Brother</option>
+</select>
+
+<p>Select Style</p>
+<select id="style">
+<option>Sweet</option>
+<option>Funny</option>
+<option>Emotional</option>
+</select>
+
+<button onclick="generateWish()">Generate Wish 🎁</button>
+<h3 id="wish"></h3>
+<button onclick="copyWish()">Copy Wish</button>
+</div>
+
+<script>
+function generateWish() {
+ let name = document.getElementById("name").value;
+ let style = document.getElementById("style").value;
+ if (!name.trim()) {
+   alert("Please enter a name!");
+   return;
+ }
+ let wish = "Happy Birthday " + name + "! 🎂 ";
+ if (style === "Sweet") wish += "Wishing you lots of happiness! 💖";
+ if (style === "Funny") wish += "Enjoy your cake and have fun! 😂";
+ if (style === "Emotional") wish += "May all your dreams come true! ❤️";
+ document.getElementById("wish").innerText = wish;
+}
+function copyWish() {
+ let wish = document.getElementById("wish").innerText;
+ if (!wish) {
+   alert("Generate a wish first!");
+   return;
+ }
+ navigator.clipboard.writeText(wish);
+ alert("Wish copied!");
+}
+</script src="script.js"></script>
+</body>
+</html>
