@@ -1,86 +1,88 @@
 <!DOCTYPE html>
-<html>
-<link rel="stylesheet" href="style.css">
-<title>Birthday Wish Generator</title>
-<style>
-body {
-  background: linear-gradient(pink, purple);
-  font-family: Arial;
-  text-align: center;
-  padding: 30px;
-}
-.card {
-  background: white;
-  max-width: 400px;
-  margin: auto;
-  padding: 25px;
-  border-radius: 20px;
-}
-input, select, button {
-  display: block;
-  width: 90%;
-  padding: 12px;
-  margin: 12px auto;
-  border-radius: 8px;
-  border: 1px solid pink;
-}
-button {
-  background: #d63384;
-  color: white;
-  cursor: pointer;
-}
-h1 { color: #d63384; }
-</style>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Birthday Wish Generator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="card">
-<h1>🎂 Birthday Wish Generator 🎉</h1>
-<p>Enter Your Name</p>
-<input id="name" placeholder="Your name">
 
-<p>Select Relationship</p>
-<select id="relation">
-<option>Friend</option>
-<option>Best Friend</option>
-<option>Sister</option>
-<option>Brother</option>
-</select>
+    <div class="container">
+        <div class="card">
 
-<p>Select Style</p>
-<select id="style">
-<option>Sweet</option>
-<option>Funny</option>
-<option>Emotional</option>
-</select>
+            <h1>🎂 AI Birthday Wish Generator</h1>
 
-<button onclick="generateWish()">Generate Wish 🎁</button>
-<h3 id="wish"></h3>
-<button onclick="copyWish()">Copy Wish</button>
-</div>
+            <p class="subtitle">
+                Turn your feelings into beautiful words with AI ❤️
+            </p>
 
-<script>
-function generateWish() {
- let name = document.getElementById("name").value;
- let style = document.getElementById("style").value;
- if (!name.trim()) {
-   alert("Please enter a name!");
-   return;
- }
- let wish = "Happy Birthday " + name + "! 🎂 ";
- if (style === "Sweet") wish += "Wishing you lots of happiness! 💖";
- if (style === "Funny") wish += "Enjoy your cake and have fun! 😂";
- if (style === "Emotional") wish += "May all your dreams come true! ❤️";
- document.getElementById("wish").innerText = wish;
-}
-function copyWish() {
- let wish = document.getElementById("wish").innerText;
- if (!wish) {
-   alert("Generate a wish first!");
-   return;
- }
- navigator.clipboard.writeText(wish);
- alert("Wish copied!");
-}
-</script src="script.js"></script>
+            <form id="wishForm">
+
+                <label for="name">Birthday Person's Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter their name"
+                    required
+                >
+
+                <label for="relationship">Your Relationship</label>
+                <select id="relationship" required>
+                    <option value="">Select Relationship</option>
+                    <option value="Friend">Friend</option>
+                    <option value="Best Friend">Best Friend</option>
+                    <option value="Mother">Mother</option>
+                    <option value="Father">Father</option>
+                    <option value="Brother">Brother</option>
+                    <option value="Sister">Sister</option>
+                    <option value="Partner">Partner</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="feelings">Express Your Feelings</label>
+                <textarea
+                    id="feelings"
+                    placeholder="Write what you truly feel about this person..."
+                    rows="5"
+                    required
+                ></textarea>
+
+                <label for="style">Choose Your Wish Style</label>
+                <select id="style">
+                    <option value="Emotional">Emotional ❤️</option>
+                    <option value="Sweet">Sweet 🌸</option>
+                    <option value="Funny">Funny 😂</option>
+                    <option value="Heart Touching">Heart Touching 💖</option>
+                    <option value="Simple">Simple ✨</option>
+                </select>
+
+                <button type="submit" id="generateBtn">
+                    Generate My Wish ✨
+                </button>
+
+            </form>
+
+            <div id="loading" hidden>
+                Creating your beautiful wish... ❤️
+            </div>
+
+            <div id="resultSection" hidden>
+                <h2>Your Personalised Birthday Wish 🎁</h2>
+
+                <div id="result"></div>
+
+                <button type="button" id="copyBtn">
+                    Copy Wish 📋
+                </button>
+            </div>
+
+            <p id="error" role="alert"></p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
