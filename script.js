@@ -1,37 +1,71 @@
-function generateWish() {
+const wishForm = document.getElementById("wishForm");
+const generateBtn = document.getElementById("generateBtn");
+const loading = document.getElementById("loading");
+const resultSection = document.getElementById("resultSection");
+const result = document.getElementById("result");
+const error = document.getElementById("error");
+const copyBtn = document.getElementById("copyBtn");
+
+wishForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
     const relationship = document.getElementById("relationship").value;
+    const feelings = document.getElementById("feelings").value.trim();
     const style = document.getElementById("style").value;
 
-    if (name === "") {
-        alert("Please enter a name!");
+    error.textContent = "";
+    resultSection.hidden = true;
+
+    if (!name || !relationship || !feelings) {
+        error.textContent = "Please fill in all required fields.";
         return;
     }
 
-    const wishes = {
+    generateBtn.disabled = true;
+    loading.hidden = false;
 
-        Cute: Happy Birthday ${name}! 🎂💖 You are a wonderful ${relationship}. May your day be filled with smiles, happiness, love and beautiful memories! Keep shining! ✨,
+    try {
+        const response = await fetch("/api/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                relationship,
+                feelings,
+                style
+            })
+        });
 
-        Funny: Happy Birthday ${name}! 😂🎉 Another year older, but don't worry! Enjoy your special day and eat lots of cake! 🍰,
+        const data = await response.json();
 
-        Emotional: Happy Birthday ${name}! ❤️ You are a special ${relationship}. May your life always be filled with peace, love, success and endless happiness. Never stop believing in yourself!,
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to generate your wish.");
+        }
 
-        Romantic: Happy Birthday ${name}! 💕 May your special day be filled with love, beautiful memories and endless happiness!,
+        result.textContent = data.wish;
+        resultSection.hidden = false;
 
-        Formal: Wishing you a very Happy Birthday, ${name}! May this new year of your life bring you great success, good health and happiness. Have a wonderful celebration!
-    };
+    } catch (err) {
+        error.textContent = err.message;
+    } finally {
+        loading.hidden = true;
+        generateBtn.disabled = false;
+    }
+});
 
-    document.getElementById("wish").innerText = wishes[style];
+copyBtn.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(result.textContent);
+        copyBtn.textContent = "Copied! ❤️";
 
-    document.getElementById("result").style.display = "block";
-}
+        setTimeout(() => {
+            copyBtn.textContent = "Copy Wish 📋";
+        }, 2000);
 
-function copyWish() {
-
-    const wish = document.getElementById("wish").innerText;
-
-    navigator.clipboard.writeText(wish)
-        .then(() => alert("Birthday wish copied successfully! 🎉"))
-        .catch(() => alert("Unable to copy the wish."));
-}
+    } catch {
+        error.textContent = "Unable to copy. Please copy the wish manually.";
+    }
+});
